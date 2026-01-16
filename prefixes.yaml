@@ -1,0 +1,115 @@
+# Prefixes Configuration
+# This file defines IP prefixes to be created in NetBox
+
+prefixes:
+  # Management Networks
+  - prefix: 10.0.10.0/24
+    status: active  # Options: active, reserved, deprecated, container
+    description: Management network
+    vlan_vid: 10  # Associate with VLAN VID (optional)
+    # site: main-office  # Site slug (optional)
+    # tenant: acme-corp  # Tenant slug (optional)
+    # role: management  # Role slug (optional)
+    is_pool: false  # Set to true if this is an IP pool
+    tags:
+      - production
+      - infrastructure
+
+  - prefix: 10.0.11.0/24
+    status: active
+    description: Out-of-band management
+    vlan_vid: 11
+
+  # Server Networks
+  - prefix: 10.0.20.0/24
+    status: active
+    description: Production servers
+    vlan_vid: 20
+    # site: datacenter-01
+    tags:
+      - production
+      - servers
+
+  - prefix: 10.0.21.0/24
+    status: active
+    description: Database server network
+    vlan_vid: 21
+
+  - prefix: 10.0.22.0/24
+    status: active
+    description: Web server network
+    vlan_vid: 22
+
+  # User Networks
+  - prefix: 10.1.30.0/24
+    status: active
+    description: Corporate users subnet 1
+    vlan_vid: 30
+    is_pool: true  # DHCP pool
+
+  - prefix: 10.1.31.0/24
+    status: active
+    description: Engineering department
+    vlan_vid: 31
+    is_pool: true
+
+  - prefix: 10.1.32.0/24
+    status: active
+    description: Finance department
+    vlan_vid: 32
+    is_pool: true
+
+  # Guest Networks
+  - prefix: 192.168.100.0/24
+    status: active
+    description: Guest WiFi network
+    vlan_vid: 100
+    is_pool: true
+
+  - prefix: 192.168.101.0/24
+    status: active
+    description: Contractor access network
+    vlan_vid: 101
+    is_pool: true
+
+  # IoT Networks
+  - prefix: 172.16.200.0/24
+    status: active
+    description: IoT devices network
+    vlan_vid: 200
+
+  - prefix: 172.16.201.0/24
+    status: active
+    description: Building automation network
+    vlan_vid: 201
+
+  - prefix: 172.16.202.0/24
+    status: active
+    description: Security camera network
+    vlan_vid: 202
+
+  # Voice Networks
+  - prefix: 10.2.0.0/23
+    status: active
+    description: VoIP phone network
+    vlan_vid: 300
+
+  # Container/Aggregate Prefixes (no VLAN association)
+  - prefix: 10.0.0.0/16
+    status: container
+    description: Overall corporate network space
+    tags:
+      - aggregate
+
+  - prefix: 10.1.0.0/16
+    status: container
+    description: User network aggregate
+
+  - prefix: 172.16.0.0/16
+    status: container
+    description: IoT network aggregate
+
+  # Reserved Prefix
+  - prefix: 10.99.0.0/16
+    status: reserved
+    description: Reserved for future expansion

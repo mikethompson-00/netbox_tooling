@@ -1,0 +1,26 @@
+# VLAN Groups Configuration
+# This file defines VLAN groups to be created in NetBox
+
+vlan_groups:
+  - name: Corporate VLANs
+    slug: corporate-vlans
+    description: VLANs for corporate network infrastructure
+    # Optional: scope_type and scope_id for scoping to specific objects
+    # scope_type: dcim.site
+    # scope_id: 1
+
+  - name: Guest VLANs
+    slug: guest-vlans
+    description: VLANs for guest wireless and temporary access
+
+  - name: Data Center VLANs
+    slug: datacenter-vlans
+    description: VLANs for data center operations
+
+  - name: IoT VLANs
+    slug: iot-vlans
+    description: VLANs for IoT devices and sensors
+
+  - name: Voice VLANs
+    slug: voice-vlans
+    description: VLANs for VoIP telephony systems

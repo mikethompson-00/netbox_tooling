@@ -1,0 +1,110 @@
+# VLANs Configuration
+# This file defines VLANs to be created in NetBox
+
+vlans:
+  # Management VLANs
+  - vid: 10
+    name: Management
+    status: active  # Options: active, reserved, deprecated
+    description: Network management VLAN
+    group: corporate-vlans  # VLAN group slug (optional)
+    # site: main-office  # Site slug (optional)
+    # tenant: acme-corp  # Tenant slug (optional)
+    # role: management  # Role slug (optional)
+    # tags:  # Optional tags
+    #   - production
+    #   - critical
+
+  - vid: 11
+    name: Out-of-Band Management
+    status: active
+    description: OOB management interfaces
+    group: corporate-vlans
+
+  # Server VLANs
+  - vid: 20
+    name: Servers
+    status: active
+    description: Production server VLAN
+    group: corporate-vlans
+    # site: datacenter-01
+    tags:
+      - production
+      - servers
+
+  - vid: 21
+    name: Database Servers
+    status: active
+    description: Database server tier
+    group: datacenter-vlans
+
+  - vid: 22
+    name: Web Servers
+    status: active
+    description: Web server tier
+    group: datacenter-vlans
+
+  # User VLANs
+  - vid: 30
+    name: Corporate Users
+    status: active
+    description: Corporate user workstations
+    group: corporate-vlans
+
+  - vid: 31
+    name: Engineering
+    status: active
+    description: Engineering department
+    group: corporate-vlans
+
+  - vid: 32
+    name: Finance
+    status: active
+    description: Finance department
+    group: corporate-vlans
+
+  # Guest VLANs
+  - vid: 100
+    name: Guest WiFi
+    status: active
+    description: Guest wireless network
+    group: guest-vlans
+
+  - vid: 101
+    name: Contractor Access
+    status: active
+    description: Temporary contractor access
+    group: guest-vlans
+
+  # IoT VLANs
+  - vid: 200
+    name: IoT Devices
+    status: active
+    description: General IoT devices
+    group: iot-vlans
+
+  - vid: 201
+    name: Building Automation
+    status: active
+    description: HVAC and building systems
+    group: iot-vlans
+
+  - vid: 202
+    name: Security Cameras
+    status: active
+    description: IP security cameras
+    group: iot-vlans
+
+  # Voice VLANs
+  - vid: 300
+    name: VoIP Phones
+    status: active
+    description: IP telephony
+    group: voice-vlans
+
+  # Reserved VLAN example
+  - vid: 999
+    name: Future Use
+    status: reserved
+    description: Reserved for future expansion
+    group: corporate-vlans
